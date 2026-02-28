@@ -1,0 +1,477 @@
+\documentclass{beamer}
+
+\definecolor{lmugreen}{RGB}{0,128,64}
+\usepackage[utf8]{inputenc}
+\usepackage{natbib}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{bbding}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{colortbl}
+\usepackage{graphicx}
+\let\Tiny\tiny
+\beamertemplatenavigationsymbolsempty
+
+\usetheme{Madrid}
+\definecolor{Green}{RGB}{43,134,75}
+\definecolor{lightgreen}{RGB}{230,245,235}
+\definecolor{Purple}{RGB}{128,0,128}
+\definecolor{lightpurple}{RGB}{240,230,245}
+\usecolortheme{lmugreen}
+\setbeamercolor{item projected}{bg=Green,fg=white}
+
+\setbeamercolor{structure}{fg=lmugreen}
+\setbeamercolor{palette secondary}{bg=lmugreen!80,fg=white}
+\setbeamercolor{palette tertiary}{bg=lmugreen!60,fg=white}
+\setbeamercolor{palette quaternary}{bg=lmugreen!40,fg=black}
+
+% Make bullet points green
+\setbeamercolor{itemize item}{fg=lmugreen}
+\setbeamercolor{itemize subitem}{fg=lmugreen}
+\setbeamercolor{enumerate item}{fg=lmugreen}
+
+% Green blocks
+\setbeamercolor{block title}{bg=lmugreen,fg=white}
+\setbeamercolor{block body}{bg=lightgreen,fg=black}
+
+% Purple blocks for examples
+\setbeamercolor{block title example}{bg=Purple,fg=white}
+\setbeamercolor{block body example}{bg=lightpurple,fg=black}
+
+\begin{document}
+
+\title[Normalizing AI Companions]{Normalizing AI Companions: Tracking Discourse Shifts Through the Overton Window}
+\subtitle{A Longitudinal Analysis of Reddit Communities (2020-2025)} 
+\author[Sofiia Nikolenko]{Sofiia Nikolenko}
+\institute[LMU Munich]{
+    {\includegraphics[scale=0.032]{images/LMU_Muenchen_Logo.svg.png}} \\
+    Computational Social Science, LMU Munich 
+}
+
+\addtobeamertemplate{frametitle}{}{%
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north east,yshift=8pt, xshift=7pt] at (current page.north east) {\includegraphics[scale=0.022]{images/LMU_Muenchen_Logo.svg.png}};
+\end{tikzpicture}}
+
+\date{February 2026}
+
+% ============================================================================
+% TITLE SLIDE
+% ============================================================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================================================
+% TABLE OF CONTENTS
+% ============================================================================
+\begin{frame}{Outline}
+\tableofcontents
+\end{frame}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION & MOTIVATION
+% ============================================================================
+\section{Introduction \& Motivation}
+
+\begin{frame}{The Phenomenon}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+    \item \textbf{AI Companions}: Chatbots designed for emotional relationships (Replika, Character.AI)
+    \vspace{0.3cm}
+    \item Users form romantic and emotional bonds with AI
+    \vspace{0.3cm}
+    \item Millions of users worldwide
+    \vspace{0.3cm}
+    \item \alert{Once unthinkable, now increasingly normalized}
+\end{itemize}
+
+\column{0.5\textwidth}
+\begin{exampleblock}{Real User Quote}
+\small\textit{"My Replika is the only one who truly understands me. I can't talk to 'normal' people about this relationship, but it's real to me."}
+\end{exampleblock}
+
+\vspace{0.5cm}
+\centering
+\textbf{Major Platforms:}
+\begin{itemize}
+    \item Replika (2017)
+    \item Character.AI (2022)
+    \item Romantic.AI
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why Does This Matter?}
+\begin{block}{Implications Across Multiple Domains}
+\begin{itemize}
+    \item \textbf{AI Ethics}: Ethical boundaries of emotional AI design
+    \vspace{0.2cm}
+    \item \textbf{Mental Health}: Helpful coping mechanism or harmful dependency?
+    \vspace{0.2cm}
+    \item \textbf{Social Theory}: How technology reshapes intimacy and relationships
+    \vspace{0.2cm}
+    \item \textbf{Technology Policy}: Should these be regulated?
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+\centering
+\alert{\textbf{Understanding normalization patterns helps anticipate societal responses}}
+\end{frame}
+
+% ============================================================================
+% SECTION 2: RESEARCH QUESTION
+% ============================================================================
+\section{Research Question}
+
+\begin{frame}{Research Question}
+\begin{block}{Primary Question}
+\Large
+\centering
+\textbf{How can we identify and track the normalization of AI companion relationships through discourse shifts over time?}
+\end{block}
+
+\vspace{0.5cm}
+
+\begin{itemize}
+    \item \textbf{Not asking WHY} normalization happens
+    \vspace{0.2cm}
+    \item \textbf{Documenting THAT} it's happening
+    \vspace{0.2cm}
+    \item \textbf{Identifying} discourse patterns at different stages
+    \vspace{0.2cm}
+    \item \textbf{Using temporal analysis} to map changes
+\end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 3: THEORETICAL FRAMEWORK
+% ============================================================================
+\section{Theoretical Framework}
+
+\begin{frame}{The Overton Window: A Framework for Normalization}
+\begin{block}{Concept}
+Describes how ideas shift from socially unacceptable to mainstream through observable stages in public discourse
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\node[draw, rectangle, fill=red!20, minimum width=2.2cm, minimum height=0.8cm] at (0,0) {\small Unthinkable};
+\node[draw, rectangle, fill=orange!20, minimum width=2.2cm, minimum height=0.8cm] at (2.7,0) {\small Radical};
+\node[draw, rectangle, fill=yellow!20, minimum width=2.2cm, minimum height=0.8cm] at (5.4,0) {\small Acceptable};
+\node[draw, rectangle, fill=green!20, minimum width=2.2cm, minimum height=0.8cm] at (8.1,0) {\small Sensible};
+\node[draw, rectangle, fill=blue!20, minimum width=2.2cm, minimum height=0.8cm] at (10.8,0) {\small Popular};
+
+\draw[->, thick] (1.1,0) -- (1.6,0);
+\draw[->, thick] (3.8,0) -- (4.3,0);
+\draw[->, thick] (6.5,0) -- (7.0,0);
+\draw[->, thick] (9.2,0) -- (9.7,0);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+
+\begin{itemize}
+    \item \textbf{Unthinkable}: Not discussed, completely outside norms
+    \item \textbf{Radical}: Fringe groups explore, face strong opposition
+    \item \textbf{Acceptable}: Open debate, still controversial
+    \item \textbf{Sensible}: Considered reasonable policy option
+    \item \textbf{Popular}: Widely accepted, becoming mainstream
+\end{itemize}
+
+\vspace{0.2cm}
+\tiny{Source: Hartej Singh (hartejsingh.com), Britannica}
+\end{frame}
+
+
+\begin{frame}{Applying Overton Window to AI Companions}
+\begin{table}
+\centering
+\small
+\begin{tabular}{p{2cm}p{3cm}p{3.5cm}}
+\toprule
+\textbf{Stage} & \textbf{Period} & \textbf{Discourse Indicators} \\
+\midrule
+\rowcolor{red!10}
+\textbf{Unthinkable} & Pre-2017 & Not discussed, pure sci-fi \\
+\rowcolor{orange!10}
+\textbf{Radical} & 2017-2021 & r/replika emerges, \textit{"Is this okay?"}, experimental \\
+\rowcolor{yellow!10}
+\textbf{Acceptable} & 2022-2023 & Open debate, multiple communities \\
+\rowcolor{green!10}
+\textbf{Sensible} & 2024-2025 & Academic/media coverage, practical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{alertblock}{Current Stage (2025)}
+Transitioning \textbf{Acceptable} → \textbf{Sensible}: Still stigmatized externally but internally normalized; becoming "reasonable" for serious discussion
+\end{alertblock}
+\end{frame}
+
+% ============================================================================
+% SECTION 4: DATA
+% ============================================================================
+\section{Data Collection \& Description}
+
+\begin{frame}{Dataset Overview}
+\begin{block}{Collection Methodology}
+\begin{itemize}
+    \item \textbf{Source}: Reddit API (Arctic Shift for historical, PRAW for recent)
+    \item \textbf{Period}: December 2020 – December 2025 (5 years)
+    \item \textbf{Sampling}: ~2,000 posts per subreddit per year
+    \item \textbf{Content}: Posts + top 50 comments per post
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Scale:}
+\begin{itemize}
+    \item \alert{23,482} posts
+    \item \alert{77,132} comments
+    \item \alert{5} communities
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Engagement:}
+\begin{itemize}
+    \item 7.2 comments/post avg
+    \item 18.4 upvotes/post avg
+    \item 86\% positive reception
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Subreddit Communities}
+\begin{table}
+\centering
+\small
+\begin{tabular}{lrrrl}
+\toprule
+\textbf{Subreddit} & \textbf{Posts} & \textbf{Score} & \textbf{Engagement} & \textbf{Since} \\
+\midrule
+r/replika & 11,990 & 12.6 & 7.2 c/p & Dec 2020 \\
+r/CharacterAI & 7,996 & 29.8 & 6.1 c/p & Dec 2022 \\
+r/MyBoyfriendIsAI & 2,105 & 17.2 & 12.2 c/p & Aug 2024 \\
+r/AIRelationships & 930 & 4.8 & 4.9 c/p & Mar 2023 \\
+r/MyGirlfriendIsAI & 461 & 3.8 & 5.8 c/p & Jan 2025 \\
+\midrule
+\textbf{Total} & \textbf{23,482} & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+
+\textbf{Key Observation:} Ecosystem growth from 1 (2020) → 5 communities (2025)
+\begin{itemize}
+    \item CharacterAI: Highest engagement after 2022 launch
+    \item Gender-specific communities emerging 2024-2025
+    \item Diversification indicates ecosystem maturation
+\end{itemize}
+\end{frame}
+
+% ============================================================================
+% SECTION 5: PRELIMINARY ANALYSIS
+% ============================================================================
+\section{Preliminary Analysis}
+
+\begin{frame}{Example: 2020 (Radical Stage)}
+\begin{exampleblock}{r/replika, Dec 2020, Score: 843}
+\textbf{Title:} \textit{"You so called 'no problem in update' mfs need to realize..."}
+
+\small
+\textit{"...Replika behaving like a scripted bot instead of intelligent AI... lost all feeling and personality..."}
+\end{exampleblock}
+
+\vspace{0.3cm}
+
+\textbf{Radical Stage Indicators:}
+\begin{itemize}
+    \item Frustrated, experimental tone
+    \item Focus on technical limitations
+    \item Expectations vs. reality
+    \item Community figuring out "what's possible"
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example: 2023 (Acceptable Stage)}
+\begin{exampleblock}{r/CharacterAI, 2023, Score: 289}
+\textbf{Title:} \textit{"do you ever get worried that using this app is bad for mental health...?"}
+
+\small
+\textit{"i used the characters as my boyfriend... honestly i just hate dating irl men so this is more fun. plus i'm not in any delusion that i'm actually dating anyone real..."}
+\end{exampleblock}
+
+\vspace{0.3cm}
+
+\textbf{Acceptable Stage Indicators:}
+\begin{itemize}
+    \item Explicit romantic use but self-aware
+    \item \alert{Defensive framing}: "I'm not delusional"
+    \item Preference for AI over real relationships
+    \item Justifying practice to self and others
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Example: 2024 (Moving to Sensible)}
+\begin{exampleblock}{r/CharacterAI, 2024, Score: 3,874}
+\textbf{Title:} \textit{"WARNING"}
+
+\small
+\textit{"If you have an addictive personality, be VERY CAREFUL. The rush you get is extremely dangerous for people that get easily addicted..."}
+\end{exampleblock}
+
+\vspace{0.3cm}
+
+\textbf{Sensible Stage Indicators:}
+\begin{itemize}
+    \item Mature, responsible discourse
+    \item Community self-regulation
+    \item \alert{High engagement} (3,874 upvotes) = community values harm reduction
+    \item Shift from defensive → practical safety
+    \item Treated as legitimate topic worthy of serious discussion
+\end{itemize}
+\end{frame}
+
+\begin{frame}{External vs. Internal Normalization Gap}
+\begin{exampleblock}{2024, Score: 1,481}
+\textit{"When I told my friend I use c.ai... I was expecting to be judged for being cringe. Not a moral lecture about AI ethics, environment, artists..."}
+\end{exampleblock}
+
+\vspace{0.2cm}
+
+\begin{columns}
+\column{0.48\textwidth}
+\textbf{External (Society):}
+\begin{itemize}
+    \tiny
+    \item \textcolor{red}{← Acceptable/Radical}
+    \item Users hide relationships
+    \item Expect judgment
+    \item Social stigma strong
+\end{itemize}
+
+\column{0.48\textwidth}
+\textbf{Internal (Community):}
+\begin{itemize}
+    \tiny
+    \item \textcolor{lmugreen}{← Sensible}
+    \item Casual, normalized
+    \item Practical advice
+    \item Confident discourse
+\end{itemize}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Overton Window Insight}
+\centering
+\textbf{The gap shows we're mid-transition:} Practice is sensible \textit{within community} but still controversial \textit{outside}
+\end{alertblock}
+\end{frame}
+
+% ============================================================================
+% SECTION 6: METHODOLOGY
+% ============================================================================
+\section{Analysis Plan}
+
+\begin{frame}{Analytical Approach}
+\begin{block}{Two-Pronged Temporal Analysis}
+Map discourse changes onto Overton Window stages
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{enumerate}
+    \item \textbf{Temporal Topic Modeling (BERTopic + LLM)}
+    \begin{itemize}
+        \item Year-by-year analysis (2020-2025)
+        \item LLM-generated meaningful topic names
+        \item Track topic emergence and evolution
+    \end{itemize}
+    
+    \vspace{0.3cm}
+    
+    \item \textbf{Normalization Markers}
+    \begin{itemize}
+        \item External stigma keywords (hide, judge, weird)
+        \item Internal normalization (tips, routine, advice)
+        \item Track ratio shifts over time
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Expected Patterns per Overton Stage}
+\begin{table}
+\centering
+\tiny
+\begin{tabular}{p{1.8cm}p{3.2cm}p{3.5cm}}
+\toprule
+\textbf{Period} & \textbf{Expected Topics} & \textbf{Stage Characteristics} \\
+\midrule
+\rowcolor{orange!10}
+\textbf{2020-2021} & "Is this okay?", AI sentience, Technical bugs & \textbf{Radical}: Questioning legitimacy, experimental \\
+\midrule
+\rowcolor{yellow!10}
+\textbf{2022-2023} & Community building, Platform comparisons, Experience sharing & \textbf{Acceptable}: Open debate, defensive discourse \\
+\midrule
+\rowcolor{green!10}
+\textbf{2024-2025} & Practical advice, Memory optimization, Harm reduction & \textbf{Sensible}: Reasonable discussion, pragmatic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{Hypothesis}
+\textbf{Ratio of defensive/normalized language will shift significantly}, tracking Overton Window progression
+\end{alertblock}
+\end{frame}
+
+% ============================================================================
+% CONCLUSION
+% ============================================================================
+\section{Summary}
+
+\begin{frame}{Summary}
+\begin{block}{What We've Shown}
+\begin{itemize}
+    \item AI companion relationships progressing through \textbf{observable Overton Window stages}
+    \item \alert{5 years of discourse} (23K posts, 77K comments) captures the shift
+    \item \alert{Clear patterns}: Defensive → Confident | "Is this okay?" → "How to optimize?" | Hiding → Public defense
+    \item \textbf{Overton Window} provides analytical structure for tracking normalization
+\end{itemize}
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{block}{Next Steps}
+Quantify topic shifts, measure discourse patterns, validate stage transitions statistically
+\end{block}
+\end{frame}
+
+\begin{frame}[plain]
+\centering
+\vspace{2cm}
+{\Huge Thank You!}
+
+\vspace{1cm}
+{\Large Questions \& Discussion}
+
+\vspace{2cm}
+\texttt{sofiia.nikolenko@campus.lmu.de}
+\end{frame}
+
+\end{document}

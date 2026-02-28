@@ -1,1 +1,6 @@
 *.env
+dataset_summary.md
+files/
+past_work/
+references/
+scraped_data/
