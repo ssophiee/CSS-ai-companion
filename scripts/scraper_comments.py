@@ -19,10 +19,10 @@ load_dotenv()
 # ============================================================================
 
 # Input CSV file (your existing posts)
-INPUT_CSV = '/Users/sofianikolenko/Downloads/ВКР/UNI SS25/CSS/project/CSS-ai-companion/reddit_data/scraped_data/collection_3/all_subreddits_historical.csv'
+INPUT_CSV = 'reddit_data/all_subreddits_historical.csv'
 
 # Output CSV file (posts with comments added)
-OUTPUT_CSV = '/Users/sofianikolenko/Downloads/ВКР/UNI SS25/CSS/project/CSS-ai-companion/reddit_data/scraped_data/collection_3/all_subreddits_historical_with_comments.csv'
+OUTPUT_CSV = 'reddit_data/all_subreddits_historical_with_comments.csv'
 
 # Settings
 COMMENT_LIMIT = 50  # Top N comments per post
@@ -62,8 +62,8 @@ class CommentFetcher:
             client_secret=client_secret,
             user_agent=user_agent
         )
-        print("✓ Successfully connected to Reddit API")
-        print(f"✓ Rate limit: {self.reddit.auth.limits}")
+        print("Successfully connected to Reddit API")
+        print(f"Rate limit: {self.reddit.auth.limits}")
     
     def fetch_comments(self, post_id, limit=COMMENT_LIMIT):
         """
@@ -97,7 +97,7 @@ class CommentFetcher:
                         comments.append(clean_text(body))
                         
         except Exception as e:
-            print(f"  ⚠️  Error fetching comments for {post_id}: {e}")
+            print(f"Error fetching comments for {post_id}: {e}")
         
         return comments
     
@@ -123,18 +123,18 @@ class CommentFetcher:
         if skip_existing:
             needs_comments = df['num_comments_collected'] == 0
             posts_to_process = df[needs_comments]
-            print(f"\n📊 Found {len(posts_to_process)} posts without comments (out of {len(df)} total)")
+            print(f"\n Found {len(posts_to_process)} posts without comments (out of {len(df)} total)")
         else:
             posts_to_process = df
-            print(f"\n📊 Processing all {len(df)} posts")
+            print(f"\n Processing all {len(df)} posts")
         
         if len(posts_to_process) == 0:
-            print("✓ All posts already have comments!")
+            print("All posts already have comments!")
             return df
         
         # Fetch comments with progress bar and checkpointing
-        print("\n🔄 Fetching comments...")
-        print(f"💾 Checkpointing every {CHECKPOINT_EVERY} posts")
+        print("\nFetching comments...")
+        print(f"Checkpointing every {CHECKPOINT_EVERY} posts")
         
         processed_count = 0
         for idx in tqdm(posts_to_process.index, desc="Fetching comments"):
@@ -152,12 +152,12 @@ class CommentFetcher:
             # Checkpoint: save progress every N posts
             if output_path and processed_count % CHECKPOINT_EVERY == 0:
                 df.to_csv(output_path, index=False, encoding='utf-8')
-                print(f"\n💾 Checkpoint saved at {processed_count} posts")
+                print(f"\nCheckpoint saved at {processed_count} posts")
             
             # Rate limiting
             time.sleep(DELAY_BETWEEN_POSTS)
         
-        print(f"\n✅ Added comments to {len(posts_to_process)} posts")
+        print(f"\nAdded comments to {len(posts_to_process)} posts")
         return df
 
 
@@ -177,30 +177,30 @@ def main():
     USER_AGENT = os.getenv('REDDIT_USER_AGENT', 'academic_research:ai_companion_study:v1.0')
     
     if not CLIENT_ID or not CLIENT_SECRET:
-        print("\n❌ Please set your Reddit API credentials in .env file!")
+        print("\nPlease set your Reddit API credentials in .env file!")
         return
     
     # Check if input file exists
     if not os.path.exists(INPUT_CSV):
-        print(f"\n❌ Input file not found: {INPUT_CSV}")
+        print(f"\nInput file not found: {INPUT_CSV}")
         print("Please update INPUT_CSV path in the script")
         return
     
     # Load existing posts
-    print(f"\n📂 Loading posts from: {INPUT_CSV}")
+    print(f"\n Loading posts from: {INPUT_CSV}")
     df = pd.read_csv(INPUT_CSV)
-    print(f"✓ Loaded {len(df)} posts")
+    print(f"Loaded {len(df)} posts")
     
     # Check for required columns
     if 'post_id' not in df.columns:
-        print("\n❌ CSV must have 'post_id' column!")
+        print("\nCSV must have 'post_id' column!")
         return
     
     # Initialize fetcher
     try:
         fetcher = CommentFetcher(CLIENT_ID, CLIENT_SECRET, USER_AGENT)
     except Exception as e:
-        print(f"❌ Failed to connect: {e}")
+        print(f"Failed to connect: {e}")
         return
     
     # Fetch comments (with checkpointing)
@@ -211,16 +211,15 @@ def main():
     )
     
     # Save updated CSV
-    print(f"\n💾 Saving to: {OUTPUT_CSV}")
+    print(f"\nSaving to: {OUTPUT_CSV}")
     df_with_comments.to_csv(OUTPUT_CSV, index=False, encoding='utf-8')
-    print("✅ Done!")
     
     # Print summary
     total_comments = df_with_comments['num_comments_collected'].sum()
     avg_comments = df_with_comments['num_comments_collected'].mean()
     
     print(f"\n{'='*70}")
-    print("📊 SUMMARY")
+    print("SUMMARY")
     print(f"{'='*70}")
     print(f"Total posts: {len(df_with_comments):,}")
     print(f"Total comments collected: {total_comments:,}")

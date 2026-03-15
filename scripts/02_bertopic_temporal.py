@@ -117,7 +117,8 @@ def make_lemmatizing_tokenizer():
     return tokenize
 
 
-def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama/Llama-3.2-3B-Instruct"):
+def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama/Llama-3.2-3B-Instruct",
+                          num_docs: int = 100000):
     """
     Build and return a BERTopic model.
 
@@ -128,6 +129,8 @@ def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama
         If False, use default c-TF-IDF keywords only.
     llm_model_name : str
         HuggingFace model ID for the LLM. Default: meta-llama/Llama-3.2-3B-Instruct
+    num_docs : int
+        Number of documents (used to adapt min_df and clustering params)
     """
     from bertopic import BERTopic
     from sentence_transformers import SentenceTransformer
@@ -136,12 +139,19 @@ def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama
     from umap import UMAP
     from hdbscan import HDBSCAN
 
+    # ── Adaptive parameters based on dataset size ──────────────────────────
+    min_cluster = max(10, min(50, num_docs // 50))
+    min_samp = max(3, min(10, num_docs // 100))
+    min_doc_freq = max(2, min(10, num_docs // 100))
+
+    print(f"  Adaptive params: min_cluster_size={min_cluster}, min_samples={min_samp}, min_df={min_doc_freq}")
+
     # ── Embedding model (uses raw cleaned text — no lemmatization) ──────────
     embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
     # ── Dimensionality reduction ───────────────────────────────────────────
     umap_model = UMAP(
-        n_neighbors=15,
+        n_neighbors=min(15, num_docs - 1),
         n_components=5,
         min_dist=0.0,
         metric="cosine",
@@ -150,8 +160,8 @@ def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama
 
     # ── Clustering ─────────────────────────────────────────────────────────
     hdbscan_model = HDBSCAN(
-        min_cluster_size=50,
-        min_samples=10,
+        min_cluster_size=min_cluster,
+        min_samples=min_samp,
         metric="euclidean",
         cluster_selection_method="eom",
         prediction_data=True,
@@ -164,7 +174,7 @@ def build_bertopic_model(use_llm: bool = True, llm_model_name: str = "meta-llama
     vectorizer_model = CountVectorizer(
         tokenizer=lemma_tokenizer,
         ngram_range=(1, 2),
-        min_df=10,
+        min_df=min_doc_freq,
         max_df=0.95,
         max_features=10000,
     )
@@ -254,7 +264,7 @@ def run_topic_modeling(df: pd.DataFrame, use_llm: bool = True, sample_size: int 
     timestamps = data_loader.get_timestamps_for_bertopic(df)
 
     print(f"\nFitting BERTopic on {len(docs):,} documents ...")
-    topic_model = build_bertopic_model(use_llm=use_llm)
+    topic_model = build_bertopic_model(use_llm=use_llm, num_docs=len(docs))
     topics, probs = topic_model.fit_transform(docs)
 
     # ── Topic info ─────────────────────────────────────────────────────────
@@ -369,7 +379,7 @@ def run_topic_modeling(df: pd.DataFrame, use_llm: bool = True, sample_size: int 
     print(f"\nSaving BERTopic model to {model_dir} ...")
     topic_model.save(str(model_dir), serialization="safetensors", save_ctfidf=True, save_embedding_model="all-MiniLM-L6-v2")
 
-    print("\n✅ BERTopic analysis complete! Outputs saved to:", OUTPUT_DIR)
+    print("\nBERTopic analysis complete! Outputs saved to:", OUTPUT_DIR)
     return topic_model, df
 
 

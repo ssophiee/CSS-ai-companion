@@ -75,7 +75,7 @@ def generate_all_visualizations():
     per_sub_path = OUTPUT_DIR / "normalization_markers_by_subreddit.csv"
 
     if not yearly_path.exists():
-        print("⚠️  Normalization markers CSVs not found. Run 03_normalization_markers.py first.")
+        print("Normalization markers CSVs not found. Run 03_normalization_markers.py first.")
         return
 
     yearly = pd.read_csv(yearly_path)
@@ -95,9 +95,9 @@ def generate_all_visualizations():
     if topic_info_path.exists():
         _plot_topic_integration(yearly)
     else:
-        print("  ℹ️  Skipping topic model visualizations (run 02_bertopic_temporal.py first)")
+        print("  Skipping topic model visualizations (run 02_bertopic_temporal.py first)")
 
-    print("\n✅ All comprehensive visualizations saved to outputs/")
+    print("\nAll comprehensive visualizations saved to outputs/")
 
 
 # ── 1. Dashboard Overview ─────────────────────────────────────────────────────

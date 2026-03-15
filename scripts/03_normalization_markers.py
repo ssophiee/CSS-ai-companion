@@ -494,7 +494,7 @@ def run_analysis(df: pd.DataFrame):
     _generate_visualizations(yearly, monthly, per_sub, yearly_sub, df,
                              slope_n, intercept_n, r_n, p_n)
 
-    print("\n✅ Normalization markers analysis complete!")
+    print("\nNormalization markers analysis complete!")
     return df
 
 

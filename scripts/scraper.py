@@ -21,7 +21,7 @@ try:
     PRAW_AVAILABLE = True
 except ImportError:
     PRAW_AVAILABLE = False
-    print("⚠️  PRAW not installed. Using Arctic Shift API only.")
+    print("PRAW not installed. Using Arctic Shift API only.")
 
 # Load environment variables
 load_dotenv()
@@ -61,7 +61,7 @@ ARCTIC_SHIFT_LIMIT_PER_REQUEST = 100  # Max items per API call
 
 # Collection settings
 COMMENT_LIMIT = 50  # Top N comments per post
-OUTPUT_DIR = '/Users/sofianikolenko/Downloads/ВКР/UNI SS25/CSS/project/CSS-ai-companion/reddit_data/scraped_data/collection_3'
+OUTPUT_DIR = 'reddit_data'
 DELAY_BETWEEN_REQUESTS = 1.0  # seconds (be respectful to the API)
 DELAY_BETWEEN_SUBREDDITS = 10  # seconds
 
@@ -101,7 +101,7 @@ class ArcticShiftCollector:
         self.session.headers.update({
             'User-Agent': 'AcademicResearch/1.0 (AI Companion Study)'
         })
-        print("✓ Arctic Shift API collector initialized")
+        print("Arctic Shift API collector initialized")
         self._test_connection()
     
     def _test_connection(self):
@@ -111,11 +111,11 @@ class ArcticShiftCollector:
                                         params={'subreddit': 'test', 'limit': 1},
                                         timeout=10)
             if response.status_code == 200:
-                print("✓ Successfully connected to Arctic Shift API")
+                print("Successfully connected to Arctic Shift API")
             else:
-                print(f"⚠️  API returned status {response.status_code}")
+                print(f"API returned status {response.status_code}")
         except Exception as e:
-            print(f"⚠️  Connection test failed: {e}")
+            print(f"Connection test failed: {e}")
     
     def fetch_posts_for_period(self, subreddit, start_date, end_date, limit=1000):
         """
@@ -168,23 +168,23 @@ class ArcticShiftCollector:
                     # Check rate limit headers
                     remaining = response.headers.get('X-RateLimit-Remaining')
                     if remaining and int(remaining) < 5:
-                        print(f"    ⚠️  Rate limit low ({remaining}), waiting...")
+                        print(f"Rate limit low ({remaining}), waiting...")
                         time.sleep(5)
                     
                 elif response.status_code == 429:
-                    print(f"    ⚠️  Rate limited, waiting 60s...")
+                    print(f"Rate limited, waiting 60s...")
                     time.sleep(60)
                     continue
                 else:
-                    print(f"    ❌ API error: {response.status_code}")
+                    print(f"API error: {response.status_code}")
                     break
                     
             except requests.exceptions.Timeout:
-                print(f"    ⚠️  Timeout, retrying...")
+                print(f"Timeout, retrying...")
                 time.sleep(5)
                 continue
             except Exception as e:
-                print(f"    ❌ Error: {e}")
+                print(f"Error: {e}")
                 break
             
             time.sleep(DELAY_BETWEEN_REQUESTS)
@@ -241,7 +241,7 @@ class ArcticShiftCollector:
             DataFrame of posts with comments
         """
         print(f"\n{'='*70}")
-        print(f"📥 Collecting historical data from r/{subreddit_name}")
+        print(f"Collecting historical data from r/{subreddit_name}")
         print(f"   Years: {min(years)} - {max(years)}")
         print(f"{'='*70}")
         
@@ -252,7 +252,7 @@ class ArcticShiftCollector:
             start_date = f"{year}-01-01"
             end_date = f"{year}-12-31"
             
-            print(f"\n  📅 Year {year}...")
+            print(f"\n Year {year}...")
             
             # Fetch posts for this year
             posts = self.fetch_posts_for_period(
@@ -306,7 +306,7 @@ class ArcticShiftCollector:
                 all_posts_data.append(post_dict)
                 all_comments.extend(comments)
         
-        print(f"\n✅ Collected {len(all_posts_data)} total posts with {len(all_comments)} comments")
+        print(f"\n Collected {len(all_posts_data)} total posts with {len(all_comments)} comments")
         
         return pd.DataFrame(all_posts_data)
     
@@ -325,7 +325,7 @@ class ArcticShiftCollector:
         
         all_dfs = []
         
-        print(f"\n🚀 Starting historical data collection")
+        print(f"\n Starting historical data collection")
         print(f"   Subreddits: {len(subreddits_config)}")
         print(f"   Output: {output_dir}/")
         print(f"{'='*70}")
@@ -347,13 +347,13 @@ class ArcticShiftCollector:
                 # Drop the list column for CSV (keep text version)
                 df_save = df.drop(columns=['comments_list'], errors='ignore')
                 df_save.to_csv(filename, index=False, encoding='utf-8')
-                print(f"💾 Saved to {filename}")
+                print(f" Saved to {filename}")
                 
                 all_dfs.append(df)
             
             # Delay between subreddits
             if idx < len(subreddits_config):
-                print(f"\n⏱️  Waiting {DELAY_BETWEEN_SUBREDDITS}s before next subreddit...")
+                print(f"\n Waiting {DELAY_BETWEEN_SUBREDDITS}s before next subreddit...")
                 time.sleep(DELAY_BETWEEN_SUBREDDITS)
         
         # Combine all data
@@ -364,7 +364,7 @@ class ArcticShiftCollector:
             combined_file = f"{output_dir}/all_subreddits_historical.csv"
             combined_save = combined_df.drop(columns=['comments_list'], errors='ignore')
             combined_save.to_csv(combined_file, index=False, encoding='utf-8')
-            print(f"\n💾 Combined data saved to: {combined_file}")
+            print(f"\n Combined data saved to: {combined_file}")
             
             # Print summary
             self._print_summary(combined_df)
@@ -376,30 +376,30 @@ class ArcticShiftCollector:
     def _print_summary(self, df):
         """Print collection summary statistics"""
         print(f"\n{'='*70}")
-        print("📊 COLLECTION SUMMARY")
+        print("COLLECTION SUMMARY")
         print(f"{'='*70}")
         
-        print(f"\n📝 Total posts collected: {len(df):,}")
+        print(f"\n Total posts collected: {len(df):,}")
         
-        print(f"\n📌 By subreddit:")
+        print(f"\n By subreddit:")
         print(df['subreddit'].value_counts().to_string())
         
-        print(f"\n📅 By year:")
+        print(f"\n By year:")
         print(df['year'].value_counts().sort_index().to_string())
         
         if 'created_utc' in df.columns:
             df['created_datetime'] = pd.to_datetime(df['created_utc'])
-            print(f"\n📆 Date range:")
+            print(f"\n Date range:")
             print(f"   Earliest: {df['created_datetime'].min()}")
             print(f"   Latest: {df['created_datetime'].max()}")
         
-        print(f"\n📈 Average metrics:")
+        print(f"\n Average metrics:")
         print(f"   Score: {df['score'].mean():.1f}")
         print(f"   Comments: {df['num_comments'].mean():.1f}")
         print(f"   Text length: {df['full_text'].str.len().mean():.0f} chars")
         
         total_comments = df['num_comments_collected'].sum()
-        print(f"\n💬 Total comments collected: {total_comments:,}")
+        print(f"\n Total comments collected: {total_comments:,}")
         
         print(f"\n{'='*70}")
 
@@ -423,9 +423,7 @@ class PRAWCollector:
             client_secret=client_secret,
             user_agent=user_agent
         )
-        print("✓ PRAW collector initialized")
-    
-    # ... (Include original PRAW methods here if needed)
+        print("PRAW collector initialized")
 
 
 # ============================================================================
@@ -445,9 +443,9 @@ def main():
     # Collect data
     df = collector.collect_full_dataset(SUBREDDITS_CONFIG, OUTPUT_DIR)
     
-    print("\n✅ Data collection complete!")
-    print(f"📁 Files saved in '{OUTPUT_DIR}/' directory")
-    print(f"📊 Total posts collected: {len(df):,}")
+    print("\n Data collection complete!")
+    print(f"Files saved in '{OUTPUT_DIR}/' directory")
+    print(f"Total posts collected: {len(df):,}")
 
 
 if __name__ == "__main__":
