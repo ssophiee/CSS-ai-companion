@@ -71,6 +71,3 @@ python scripts/04_visualizations.py            # Publication-quality figures
 └── requirements.txt                # Dependencies
 ```
 
-## Contact
-
-For questions or data access, please open an issue or contact the repository author.
