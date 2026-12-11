@@ -1,11 +1,9 @@
-<h1 align="center">Normalizing AI Relationships: A Longitudinal Computational Analysis</h1>
+<h1 align="center">Normalizing AI Relationships:<br>A Longitudinal Computational Analysis</h1>
 
 <p align="center">
   <b>Sofiia Nikolenko</b>
   <br>
   <sub>Ludwig-Maximilians-Universität München</sub>
-  <br><br>
-  <a href="https://github.com/ssophiee/CSS-ai-companion"><img src="https://img.shields.io/badge/GitHub-Code-black?logo=github" alt="GitHub"></a>
 </p>
 
 ## Abstract
@@ -25,7 +23,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Data Collection (Optional)
+### Data Collection
 
 The study aggregates posts and top comments from five subreddits (*N* = 167,928). To collect a fresh dataset:
 
