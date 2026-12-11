@@ -6,4 +6,4 @@ references/
 scraped_data/
 outputs/
 text/
-reddit_data/
+reddit_data/.DS_Store
