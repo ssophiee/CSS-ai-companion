@@ -1,14 +1,8 @@
 <h1 align="center">Normalizing AI Relationships:<br>A Longitudinal Computational Analysis</h1>
 
-<p align="center">
-  <b>Sofiia Nikolenko</b>
-  <br>
-  <sub>Ludwig-Maximilians-Universität München</sub>
-</p>
-
 ## Abstract
 
-Jailbreak attacks, adversarial robustness, and alignment benchmarks dominate the AI safety conversation — but a quieter shift is happening in how people *relate* to AI systems. Using ~168,000 Reddit posts and comments (2020–2025) from communities centered on AI companions (r/replika, r/CharacterAI, r/AIRelationships, r/MyBoyfriendIsAI, r/MyGirlfriendIsAI), this project tracks how human-AI companion relationships transition from stigmatized to socially accepted.
+As AI companions become part of everyday life, public attitudes toward human-AI relationships are shifting — but how, and how fast? Using ~168,000 Reddit posts and comments (2020–2025) from five communities centered on AI companions (r/replika, r/CharacterAI, r/AIRelationships, r/MyBoyfriendIsAI, r/MyGirlfriendIsAI), this project tracks how human-AI companion relationships transition from stigmatized to socially accepted.
 
 We find that online discourse gradually shifts from external stigma markers (hiding, shame, justification) to internal normalization markers (celebrating milestones, claiming partner identity) over a five-year period. By tracking this evolution alongside temporal topic modeling, we map societal acceptance against the theoretical framework of the **Overton Window**.
 
